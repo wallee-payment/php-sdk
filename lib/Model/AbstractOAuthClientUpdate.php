@@ -35,7 +35,7 @@ use \Wallee\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
 class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -61,6 +61,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => '\Wallee\Sdk\Model\Permission[]',
         'state' => '\Wallee\Sdk\Model\CreationEntityState',
         'confirmation_required' => 'bool',
+        'strict_permission_match' => 'bool',
         'redirect_urls' => 'string[]'
     ];
 
@@ -78,6 +79,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => null,
         'state' => null,
         'confirmation_required' => null,
+        'strict_permission_match' => null,
         'redirect_urls' => null
     ];
 
@@ -93,6 +95,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => false,
         'state' => false,
         'confirmation_required' => false,
+        'strict_permission_match' => false,
         'redirect_urls' => false
     ];
 
@@ -188,6 +191,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => 'oauthScopes',
         'state' => 'state',
         'confirmation_required' => 'confirmationRequired',
+        'strict_permission_match' => 'strictPermissionMatch',
         'redirect_urls' => 'redirectUrls'
     ];
 
@@ -203,6 +207,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => 'setOauthScopes',
         'state' => 'setState',
         'confirmation_required' => 'setConfirmationRequired',
+        'strict_permission_match' => 'setStrictPermissionMatch',
         'redirect_urls' => 'setRedirectUrls'
     ];
 
@@ -218,6 +223,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         'oauth_scopes' => 'getOauthScopes',
         'state' => 'getState',
         'confirmation_required' => 'getConfirmationRequired',
+        'strict_permission_match' => 'getStrictPermissionMatch',
         'redirect_urls' => 'getRedirectUrls'
     ];
 
@@ -284,6 +290,7 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('oauth_scopes', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('confirmation_required', $data ?? [], null);
+        $this->setIfExists('strict_permission_match', $data ?? [], null);
         $this->setIfExists('redirect_urls', $data ?? [], null);
     }
 
@@ -493,6 +500,33 @@ class AbstractOAuthClientUpdate implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable confirmation_required cannot be null');
         }
         $this->container['confirmation_required'] = $confirmation_required;
+
+        return $this;
+    }
+
+    /**
+     * Gets strict_permission_match
+     *
+     * @return bool|null
+     */
+    public function getStrictPermissionMatch()
+    {
+        return $this->container['strict_permission_match'];
+    }
+
+    /**
+     * Sets strict_permission_match
+     *
+     * @param bool|null $strict_permission_match Whether the user has to hold all requested scopes to grant the consent. When disabled, the user grants only the requested scopes they hold.
+     *
+     * @return self
+     */
+    public function setStrictPermissionMatch($strict_permission_match)
+    {
+        if (is_null($strict_permission_match)) {
+            throw new \InvalidArgumentException('non-nullable strict_permission_match cannot be null');
+        }
+        $this->container['strict_permission_match'] = $strict_permission_match;
 
         return $this;
     }

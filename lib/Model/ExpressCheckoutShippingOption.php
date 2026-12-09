@@ -27,7 +27,7 @@ use \ArrayAccess;
 use \Wallee\Sdk\ObjectSerializer;
 
 /**
- * PaymentTerminalUpdate model
+ * ExpressCheckoutShippingOption model
  *
  * @category Class
  * @package     Wallee\Sdk
@@ -35,10 +35,10 @@ use \Wallee\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
-class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
+class ExpressCheckoutShippingOption implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -47,7 +47,7 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PaymentTerminal.Update';
+    protected static $openAPIModelName = 'ExpressCheckoutShippingOption';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,8 +55,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'name' => 'string',
-        'version' => 'int'
+        'description' => 'string',
+        'taxes' => '\Wallee\Sdk\Model\Tax[]',
+        'currency' => 'string',
+        'id' => 'string',
+        'label' => 'string',
+        'amount_including_tax' => 'float',
+        'selected' => 'bool'
     ];
 
     /**
@@ -67,8 +72,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'name' => null,
-        'version' => 'int32'
+        'description' => null,
+        'taxes' => null,
+        'currency' => null,
+        'id' => null,
+        'label' => null,
+        'amount_including_tax' => null,
+        'selected' => null
     ];
 
     /**
@@ -77,8 +87,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'name' => false,
-        'version' => false
+        'description' => false,
+        'taxes' => false,
+        'currency' => false,
+        'id' => false,
+        'label' => false,
+        'amount_including_tax' => false,
+        'selected' => false
     ];
 
     /**
@@ -167,8 +182,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
-        'name' => 'name',
-        'version' => 'version'
+        'description' => 'description',
+        'taxes' => 'taxes',
+        'currency' => 'currency',
+        'id' => 'id',
+        'label' => 'label',
+        'amount_including_tax' => 'amountIncludingTax',
+        'selected' => 'selected'
     ];
 
     /**
@@ -177,8 +197,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
-        'name' => 'setName',
-        'version' => 'setVersion'
+        'description' => 'setDescription',
+        'taxes' => 'setTaxes',
+        'currency' => 'setCurrency',
+        'id' => 'setId',
+        'label' => 'setLabel',
+        'amount_including_tax' => 'setAmountIncludingTax',
+        'selected' => 'setSelected'
     ];
 
     /**
@@ -187,8 +212,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
-        'name' => 'getName',
-        'version' => 'getVersion'
+        'description' => 'getDescription',
+        'taxes' => 'getTaxes',
+        'currency' => 'getCurrency',
+        'id' => 'getId',
+        'label' => 'getLabel',
+        'amount_including_tax' => 'getAmountIncludingTax',
+        'selected' => 'getSelected'
     ];
 
     /**
@@ -248,8 +278,13 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('version', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('taxes', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('amount_including_tax', $data ?? [], null);
+        $this->setIfExists('selected', $data ?? [], null);
     }
 
     /**
@@ -279,13 +314,6 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) > 100)) {
-            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 100.";
-        }
-
-        if ($this->container['version'] === null) {
-            $invalidProperties[] = "'version' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -302,59 +330,192 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
 
 
     /**
-     * Gets name
+     * Gets description
      *
      * @return string|null
      */
-    public function getName()
+    public function getDescription()
     {
-        return $this->container['name'];
+        return $this->container['description'];
     }
 
     /**
-     * Sets name
+     * Sets description
      *
-     * @param string|null $name The name used to identify the payment terminal.
+     * @param string|null $description Description of the option
      *
      * @return self
      */
-    public function setName($name)
+    public function setDescription($description)
     {
-        if (is_null($name)) {
-            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        if (is_null($description)) {
+            throw new \InvalidArgumentException('non-nullable description cannot be null');
         }
-        if ((mb_strlen($name) > 100)) {
-            throw new \InvalidArgumentException('invalid length for $name when calling PaymentTerminalUpdate., must be smaller than or equal to 100.');
-        }
-
-        $this->container['name'] = $name;
+        $this->container['description'] = $description;
 
         return $this;
     }
 
     /**
-     * Gets version
+     * Gets taxes
      *
-     * @return int
+     * @return \Wallee\Sdk\Model\Tax[]|null
      */
-    public function getVersion()
+    public function getTaxes()
     {
-        return $this->container['version'];
+        return $this->container['taxes'];
     }
 
     /**
-     * Sets version
+     * Sets taxes
      *
-     * @param int $version The version number indicates the version of the entity. The version is incremented whenever the entity is changed.
+     * @param \Wallee\Sdk\Model\Tax[]|null $taxes A set of tax lines, each of which specifies a tax applied to this shipping option.
      *
      * @return self
      */
-    public function setVersion($version)
+    public function setTaxes($taxes)
     {
-        if (is_null($version)) {
-            throw new \InvalidArgumentException('non-nullable version cannot be null');
+        if (is_null($taxes)) {
+            throw new \InvalidArgumentException('non-nullable taxes cannot be null');
         }
-        $this->container['version'] = $version;
+
+
+        $this->container['taxes'] = $taxes;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency Currency code (ISO-4217) of this shipping option.
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        if (is_null($currency)) {
+            throw new \InvalidArgumentException('non-nullable currency cannot be null');
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return string|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string|null $id Identifier of the option.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets label
+     *
+     * @return string|null
+     */
+    public function getLabel()
+    {
+        return $this->container['label'];
+    }
+
+    /**
+     * Sets label
+     *
+     * @param string|null $label Label of the option.
+     *
+     * @return self
+     */
+    public function setLabel($label)
+    {
+        if (is_null($label)) {
+            throw new \InvalidArgumentException('non-nullable label cannot be null');
+        }
+        $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets amount_including_tax
+     *
+     * @return float|null
+     */
+    public function getAmountIncludingTax()
+    {
+        return $this->container['amount_including_tax'];
+    }
+
+    /**
+     * Sets amount_including_tax
+     *
+     * @param float|null $amount_including_tax Total cost of this shipping option, including taxes.
+     *
+     * @return self
+     */
+    public function setAmountIncludingTax($amount_including_tax)
+    {
+        if (is_null($amount_including_tax)) {
+            throw new \InvalidArgumentException('non-nullable amount_including_tax cannot be null');
+        }
+        $this->container['amount_including_tax'] = $amount_including_tax;
+
+        return $this;
+    }
+
+    /**
+     * Gets selected
+     *
+     * @return bool|null
+     */
+    public function getSelected()
+    {
+        return $this->container['selected'];
+    }
+
+    /**
+     * Sets selected
+     *
+     * @param bool|null $selected Whether it was the option selected by the customer.
+     *
+     * @return self
+     */
+    public function setSelected($selected)
+    {
+        if (is_null($selected)) {
+            throw new \InvalidArgumentException('non-nullable selected cannot be null');
+        }
+        $this->container['selected'] = $selected;
 
         return $this;
     }

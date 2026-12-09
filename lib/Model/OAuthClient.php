@@ -35,7 +35,7 @@ use \Wallee\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
 class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -67,7 +67,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'id' => 'int',
         'state' => '\Wallee\Sdk\Model\CreationEntityState',
-        'confirmation_required' => 'bool'
+        'confirmation_required' => 'bool',
+        'strict_permission_match' => 'bool'
     ];
 
     /**
@@ -90,7 +91,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'id' => 'int64',
         'state' => null,
-        'confirmation_required' => null
+        'confirmation_required' => null,
+        'strict_permission_match' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'id' => false,
         'state' => false,
-        'confirmation_required' => false
+        'confirmation_required' => false,
+        'strict_permission_match' => false
     ];
 
     /**
@@ -212,7 +215,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'id' => 'id',
         'state' => 'state',
-        'confirmation_required' => 'confirmationRequired'
+        'confirmation_required' => 'confirmationRequired',
+        'strict_permission_match' => 'strictPermissionMatch'
     ];
 
     /**
@@ -233,7 +237,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'id' => 'setId',
         'state' => 'setState',
-        'confirmation_required' => 'setConfirmationRequired'
+        'confirmation_required' => 'setConfirmationRequired',
+        'strict_permission_match' => 'setStrictPermissionMatch'
     ];
 
     /**
@@ -254,7 +259,8 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'id' => 'getId',
         'state' => 'getState',
-        'confirmation_required' => 'getConfirmationRequired'
+        'confirmation_required' => 'getConfirmationRequired',
+        'strict_permission_match' => 'getStrictPermissionMatch'
     ];
 
     /**
@@ -327,6 +333,7 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('confirmation_required', $data ?? [], null);
+        $this->setIfExists('strict_permission_match', $data ?? [], null);
     }
 
     /**
@@ -729,6 +736,33 @@ class OAuthClient implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable confirmation_required cannot be null');
         }
         $this->container['confirmation_required'] = $confirmation_required;
+
+        return $this;
+    }
+
+    /**
+     * Gets strict_permission_match
+     *
+     * @return bool|null
+     */
+    public function getStrictPermissionMatch()
+    {
+        return $this->container['strict_permission_match'];
+    }
+
+    /**
+     * Sets strict_permission_match
+     *
+     * @param bool|null $strict_permission_match Whether the user has to hold all requested scopes to grant the consent. When disabled, the user grants only the requested scopes they hold.
+     *
+     * @return self
+     */
+    public function setStrictPermissionMatch($strict_permission_match)
+    {
+        if (is_null($strict_permission_match)) {
+            throw new \InvalidArgumentException('non-nullable strict_permission_match cannot be null');
+        }
+        $this->container['strict_permission_match'] = $strict_permission_match;
 
         return $this;
     }
