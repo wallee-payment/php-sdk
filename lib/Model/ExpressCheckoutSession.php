@@ -35,7 +35,7 @@ use \Wallee\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.3.0
+ * @version     5.3.1
  * @implements \ArrayAccess<string, mixed>
  */
 class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -65,7 +65,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => '\Wallee\Sdk\Model\LineItem[]',
         'linked_space_id' => 'int',
         'merchant_redirect_url' => 'string',
-        'meta_data' => 'array<string,string>',
         'authorization_environment' => '\Wallee\Sdk\Model\ChargeAttemptEnvironment',
         'failure_reason' => '\Wallee\Sdk\Model\FailureReason',
         'shipping_address' => '\Wallee\Sdk\Model\Address',
@@ -96,7 +95,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => null,
         'linked_space_id' => 'int64',
         'merchant_redirect_url' => null,
-        'meta_data' => null,
         'authorization_environment' => null,
         'failure_reason' => null,
         'shipping_address' => null,
@@ -125,7 +123,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => false,
         'linked_space_id' => false,
         'merchant_redirect_url' => false,
-        'meta_data' => false,
         'authorization_environment' => false,
         'failure_reason' => false,
         'shipping_address' => false,
@@ -234,7 +231,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => 'lineItems',
         'linked_space_id' => 'linkedSpaceId',
         'merchant_redirect_url' => 'merchantRedirectUrl',
-        'meta_data' => 'metaData',
         'authorization_environment' => 'authorizationEnvironment',
         'failure_reason' => 'failureReason',
         'shipping_address' => 'shippingAddress',
@@ -263,7 +259,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => 'setLineItems',
         'linked_space_id' => 'setLinkedSpaceId',
         'merchant_redirect_url' => 'setMerchantRedirectUrl',
-        'meta_data' => 'setMetaData',
         'authorization_environment' => 'setAuthorizationEnvironment',
         'failure_reason' => 'setFailureReason',
         'shipping_address' => 'setShippingAddress',
@@ -292,7 +287,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         'line_items' => 'getLineItems',
         'linked_space_id' => 'getLinkedSpaceId',
         'merchant_redirect_url' => 'getMerchantRedirectUrl',
-        'meta_data' => 'getMetaData',
         'authorization_environment' => 'getAuthorizationEnvironment',
         'failure_reason' => 'getFailureReason',
         'shipping_address' => 'getShippingAddress',
@@ -372,7 +366,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('line_items', $data ?? [], null);
         $this->setIfExists('linked_space_id', $data ?? [], null);
         $this->setIfExists('merchant_redirect_url', $data ?? [], null);
-        $this->setIfExists('meta_data', $data ?? [], null);
         $this->setIfExists('authorization_environment', $data ?? [], null);
         $this->setIfExists('failure_reason', $data ?? [], null);
         $this->setIfExists('shipping_address', $data ?? [], null);
@@ -693,33 +686,6 @@ class ExpressCheckoutSession implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable merchant_redirect_url cannot be null');
         }
         $this->container['merchant_redirect_url'] = $merchant_redirect_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets meta_data
-     *
-     * @return array<string,string>|null
-     */
-    public function getMetaData()
-    {
-        return $this->container['meta_data'];
-    }
-
-    /**
-     * Sets meta_data
-     *
-     * @param array<string,string>|null $meta_data meta_data
-     *
-     * @return self
-     */
-    public function setMetaData($meta_data)
-    {
-        if (is_null($meta_data)) {
-            throw new \InvalidArgumentException('non-nullable meta_data cannot be null');
-        }
-        $this->container['meta_data'] = $meta_data;
 
         return $this;
     }

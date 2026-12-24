@@ -35,7 +35,7 @@ use \Wallee\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.3.0
+ * @version     5.3.1
  * @implements \ArrayAccess<string, mixed>
  */
 class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -56,9 +56,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
       */
     protected static $openAPITypes = [
         'success_url' => 'string',
-        'session_id' => 'int',
         'merchant_reference' => 'string',
-        'failure_url' => 'string'
+        'failure_url' => 'string',
+        'session_id' => 'int'
     ];
 
     /**
@@ -70,9 +70,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
       */
     protected static $openAPIFormats = [
         'success_url' => null,
-        'session_id' => 'int64',
         'merchant_reference' => null,
-        'failure_url' => null
+        'failure_url' => null,
+        'session_id' => 'int64'
     ];
 
     /**
@@ -82,9 +82,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
       */
     protected static array $openAPINullables = [
         'success_url' => false,
-        'session_id' => false,
         'merchant_reference' => false,
-        'failure_url' => false
+        'failure_url' => false,
+        'session_id' => false
     ];
 
     /**
@@ -174,9 +174,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
      */
     protected static $attributeMap = [
         'success_url' => 'successUrl',
-        'session_id' => 'sessionId',
         'merchant_reference' => 'merchantReference',
-        'failure_url' => 'failureUrl'
+        'failure_url' => 'failureUrl',
+        'session_id' => 'sessionId'
     ];
 
     /**
@@ -186,9 +186,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
      */
     protected static $setters = [
         'success_url' => 'setSuccessUrl',
-        'session_id' => 'setSessionId',
         'merchant_reference' => 'setMerchantReference',
-        'failure_url' => 'setFailureUrl'
+        'failure_url' => 'setFailureUrl',
+        'session_id' => 'setSessionId'
     ];
 
     /**
@@ -198,9 +198,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
      */
     protected static $getters = [
         'success_url' => 'getSuccessUrl',
-        'session_id' => 'getSessionId',
         'merchant_reference' => 'getMerchantReference',
-        'failure_url' => 'getFailureUrl'
+        'failure_url' => 'getFailureUrl',
+        'session_id' => 'getSessionId'
     ];
 
     /**
@@ -261,9 +261,9 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
     public function __construct(?array $data = null)
     {
         $this->setIfExists('success_url', $data ?? [], null);
-        $this->setIfExists('session_id', $data ?? [], null);
         $this->setIfExists('merchant_reference', $data ?? [], null);
         $this->setIfExists('failure_url', $data ?? [], null);
+        $this->setIfExists('session_id', $data ?? [], null);
     }
 
     /**
@@ -296,14 +296,14 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
         if ($this->container['success_url'] === null) {
             $invalidProperties[] = "'success_url' can't be null";
         }
-        if ($this->container['session_id'] === null) {
-            $invalidProperties[] = "'session_id' can't be null";
-        }
         if ($this->container['merchant_reference'] === null) {
             $invalidProperties[] = "'merchant_reference' can't be null";
         }
         if ($this->container['failure_url'] === null) {
             $invalidProperties[] = "'failure_url' can't be null";
+        }
+        if ($this->container['session_id'] === null) {
+            $invalidProperties[] = "'session_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -343,33 +343,6 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
             throw new \InvalidArgumentException('non-nullable success_url cannot be null');
         }
         $this->container['success_url'] = $success_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets session_id
-     *
-     * @return int
-     */
-    public function getSessionId()
-    {
-        return $this->container['session_id'];
-    }
-
-    /**
-     * Sets session_id
-     *
-     * @param int $session_id The Express Checkout session identifier returned by create-session.
-     *
-     * @return self
-     */
-    public function setSessionId($session_id)
-    {
-        if (is_null($session_id)) {
-            throw new \InvalidArgumentException('non-nullable session_id cannot be null');
-        }
-        $this->container['session_id'] = $session_id;
 
         return $this;
     }
@@ -424,6 +397,33 @@ class ExpressCheckoutSessionProcessRequest implements ModelInterface, ArrayAcces
             throw new \InvalidArgumentException('non-nullable failure_url cannot be null');
         }
         $this->container['failure_url'] = $failure_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets session_id
+     *
+     * @return int
+     */
+    public function getSessionId()
+    {
+        return $this->container['session_id'];
+    }
+
+    /**
+     * Sets session_id
+     *
+     * @param int $session_id The Express Checkout session identifier returned by create-session.
+     *
+     * @return self
+     */
+    public function setSessionId($session_id)
+    {
+        if (is_null($session_id)) {
+            throw new \InvalidArgumentException('non-nullable session_id cannot be null');
+        }
+        $this->container['session_id'] = $session_id;
 
         return $this;
     }

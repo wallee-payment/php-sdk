@@ -789,16 +789,31 @@ Web Api client: [*link*](https://app-wallee.com//api/client)<br>
 - <strong>ExpressCheckoutSessionService</strong><br>
   &nbsp;&nbsp;* <code>getExpressCheckoutSession</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /express-checkout/session
+  &nbsp;&nbsp;&nbsp;&nbsp;Get Express Checkout session details (legacy)
+  <br><br>
+- <strong>ExpressCheckoutSessionService</strong><br>
+  &nbsp;&nbsp;* <code>getExpressCheckoutSessionsId</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /express-checkout/sessions/{id}
   &nbsp;&nbsp;&nbsp;&nbsp;Get Express Checkout Session details
   <br><br>
 - <strong>ExpressCheckoutSessionService</strong><br>
   &nbsp;&nbsp;* <code>postExpressCheckoutSessionCreate</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /express-checkout/session/create
-  &nbsp;&nbsp;&nbsp;&nbsp;Create a new Express Checkout Session
+  &nbsp;&nbsp;&nbsp;&nbsp;Create an Express Checkout session (legacy)
   <br><br>
 - <strong>ExpressCheckoutSessionService</strong><br>
   &nbsp;&nbsp;* <code>postExpressCheckoutSessionProcess</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /express-checkout/session/process
+  &nbsp;&nbsp;&nbsp;&nbsp;Process an Express Checkout session (legacy)
+  <br><br>
+- <strong>ExpressCheckoutSessionService</strong><br>
+  &nbsp;&nbsp;* <code>postExpressCheckoutSessions</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /express-checkout/sessions
+  &nbsp;&nbsp;&nbsp;&nbsp;Create a new Express Checkout Session
+  <br><br>
+- <strong>ExpressCheckoutSessionService</strong><br>
+  &nbsp;&nbsp;* <code>postExpressCheckoutSessionsIdProcess</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /express-checkout/sessions/{id}/process
   &nbsp;&nbsp;&nbsp;&nbsp;Process Express Checkout Session
   <br><br>
 - <strong>ExternalTransferBankTransactionsService</strong><br>
@@ -3149,6 +3164,7 @@ Additional Api models documentation: [*link*](https://app-wallee.com/en-us/doc/a
 * <strong>ExpressCheckoutSession</strong>
 * <strong>ExpressCheckoutSessionCreate</strong>
 * <strong>ExpressCheckoutSessionCreateResponse</strong>
+* <strong>ExpressCheckoutSessionProcessDetails</strong>
 * <strong>ExpressCheckoutSessionProcessRequest</strong>
 * <strong>ExpressCheckoutSessionProcessResponse</strong>
 * <strong>ExpressCheckoutSessionState</strong>
